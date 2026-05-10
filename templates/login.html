@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-shell">
+  <div class="food-photo-card auth-visual brand-restaurant-card">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Falaknuma%20Palace%2009%20-%20Dining%20table.jpg" alt="SWADVERSE Kitchen restaurant dining">
+    <span><strong>SWADVERSE Kitchen</strong><small>Welcome back for fresh Indian plates</small></span>
+  </div>
+  <form class="glass-card auth-card" method="post">
+    <div class="eyebrow">Secure login</div><h1>Welcome back.</h1>
+    <label>Email<input class="input-field" type="email" name="email" value="admin@swadverse.ai" required></label>
+    <label>Password<input class="input-field" type="password" name="password" value="admin123" required></label>
+    <button class="btn-neon w-full">Login</button>
+    <div class="flex justify-between text-sm text-amber-100/60"><a href="{{ url_for('auth.signup') }}">Create account</a><a href="{{ url_for('auth.forgot_password') }}">Forgot password?</a></div>
+  </form>
+</section>
+{% endblock %}

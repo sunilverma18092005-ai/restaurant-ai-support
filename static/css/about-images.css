@@ -1,0 +1,62 @@
+.gallery-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.08) contrast(1.03);
+  transform: scale(1.01);
+  transition: .28s;
+}
+
+.gallery-tile:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(22, 15, 11, .08), rgba(22, 15, 11, .76));
+  pointer-events: none;
+}
+
+.gallery-tile::after {
+  z-index: 2;
+}
+
+.gallery-tile span {
+  position: relative;
+  z-index: 3;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .65);
+}
+
+.chef-photo {
+  height: 190px;
+  margin: -1.2rem -1.2rem 1rem;
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+  background: rgba(255, 236, 200, .08);
+}
+
+.chef-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.08) contrast(1.02);
+}
+
+.chef-card .avatar-ring {
+  display: none;
+}
+
+.concierge-thumb {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 244, 214, .28);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .25);
+}

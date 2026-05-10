@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="eyebrow">Indian food menu</div>
+    <h1>Browse fresh Indian dishes by search or category.</h1>
+    <form class="mt-8 grid gap-3 md:grid-cols-[1fr_220px_auto]" method="get">
+      <input class="input-field" name="q" value="{{ query }}" placeholder="Search biryani, paneer, dosa, dessert">
+      <select class="input-field" name="category">
+        <option value="">All categories</option>
+        {% for category in categories %}
+          <option value="{{ category }}" {% if selected_category == category %}selected{% endif %}>{{ category }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn-neon"><i class="bi bi-search"></i> Search</button>
+    </form>
+  </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 pb-16 lg:px-8">
+  <div class="mb-8 flex flex-wrap gap-2">
+    <a class="chip" href="{{ url_for('menu.menu') }}">All</a>
+    {% for category in categories %}
+      <a class="chip" href="{{ url_for('menu.menu', category=category) }}">{{ category }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {% for item in items %}
+      <article class="dish-card" data-dish-card data-name="{{ item.name|lower }}" data-category="{{ item.category|lower }}">
+        <div class="dish-art">
+          {% if item.image %}
+            {% if item.image.startswith('http') %}
+              <img src="{{ item.image }}" alt="{{ item.name }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/photos/restaurant-table.jpg') }}';">
+            {% elif "/" in item.image %}
+              <img src="{{ url_for('static', filename='images/' ~ item.image) }}" alt="{{ item.name }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/photos/restaurant-table.jpg') }}';">
+            {% else %}
+              <img src="{{ url_for('static', filename='images/dishes/' ~ item.image) }}" alt="{{ item.name }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/photos/restaurant-table.jpg') }}';">
+            {% endif %}
+          {% else %}
+            <span>{{ item.name[:1] }}</span>
+          {% endif %}
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="tag">{{ item.badge }}</span>
+          <button class="favorite-btn" aria-label="Favorite"><i class="bi bi-heart"></i></button>
+        </div>
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.description }}</p>
+        <div class="mt-3 flex gap-2">
+          <span class="chip small">{{ item.category }}</span>
+          <span class="chip small">{{ item.diet }}</span>
+        </div>
+        <div class="mt-5 flex items-center justify-between">
+          <strong>Rs. {{ "%.0f"|format(item.price) }}</strong>
+          <button class="mini-btn add-cart">Add to cart</button>
+        </div>
+      </article>
+    {% else %}
+      <div class="glass-card p-8">No dishes matched that search. Try "paneer" or "biryani".</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

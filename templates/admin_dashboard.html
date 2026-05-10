@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">{% endblock %}
+{% block content %}
+<section class="admin-layout">
+  <aside class="admin-sidebar glass-card">
+    <strong>SWADVERSE OPS</strong>
+    <a href="#analytics"><i class="bi bi-grid-1x2"></i> Analytics</a>
+    <a href="#bookings"><i class="bi bi-calendar2-check"></i> Reservations</a>
+    <a href="#menu-admin"><i class="bi bi-menu-button-wide"></i> Menu</a>
+    <a href="#orders"><i class="bi bi-bag-check"></i> Orders</a>
+    <a href="#reviews"><i class="bi bi-star"></i> Reviews</a>
+  </aside>
+  <main class="admin-main">
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div><div class="eyebrow">Admin dashboard</div><h1 class="font-display text-4xl font-bold">Restaurant admin center</h1></div>
+      <a class="btn-neon" href="{{ url_for('admin.export_bookings') }}"><i class="bi bi-download"></i> Export bookings</a>
+    </div>
+    <section id="analytics" class="grid gap-4 md:grid-cols-3 xl:grid-cols-6">
+      <div class="metric-card"><span>Customers</span><strong>{{ stats.customers }}</strong></div>
+      <div class="metric-card"><span>Orders</span><strong>{{ stats.orders }}</strong></div>
+      <div class="metric-card"><span>Revenue</span><strong>Rs. {{ "%.0f"|format(stats.revenue) }}</strong></div>
+      <div class="metric-card"><span>Reservations</span><strong>{{ stats.reservations }}</strong></div>
+      <div class="metric-card"><span>Reviews</span><strong>{{ stats.reviews }}</strong></div>
+      <div class="metric-card"><span>Pending</span><strong>{{ stats.pending }}</strong></div>
+    </section>
+    <section class="mt-6 grid gap-5 lg:grid-cols-2">
+      <div class="glass-card p-5"><h2>Revenue flow</h2><canvas id="revenueChart"></canvas></div>
+      <div class="glass-card p-5"><h2>Guest channels</h2><canvas id="guestChart"></canvas></div>
+    </section>
+    <section id="bookings" class="dashboard-panel">
+      <h2>Reservation management</h2>
+      <div class="table-wrap"><table><thead><tr><th>Name</th><th>Date</th><th>Guests</th><th>Status</th><th>Action</th></tr></thead><tbody>
+        {% for item in reservations %}
+          <tr><td>{{ item.name }}</td><td>{{ item.date }} {{ item.time }}</td><td>{{ item.guests }}</td><td>{{ item.status }}</td><td>
+            <form method="post" class="inline-form"><input type="hidden" name="action" value="booking_status"><input type="hidden" name="reservation_id" value="{{ item.id }}"><select name="status"><option>Pending</option><option>Confirmed</option><option>Seated</option><option>Cancelled</option></select><button>Save</button></form>
+          </td></tr>
+        {% endfor %}
+      </tbody></table></div>
+    </section>
+    <section id="menu-admin" class="dashboard-panel">
+      <h2>Manage menu</h2>
+      <form method="post" class="admin-form"><input type="hidden" name="action" value="add_menu"><input name="name" placeholder="Dish name" required><input name="category" placeholder="Category" required><input name="price" type="number" step=".01" placeholder="Price" required><input name="diet" placeholder="Diet" required><input name="badge" placeholder="Badge" required><input name="description" placeholder="Description" required><label><input type="checkbox" name="featured"> Featured</label><button>Add dish</button></form>
+      <div class="grid gap-3 md:grid-cols-2">{% for item in menu_items %}<div class="admin-row"><span>{{ item.name }} · Rs. {{ "%.0f"|format(item.price) }}</span><form method="post"><input type="hidden" name="action" value="delete_menu"><input type="hidden" name="item_id" value="{{ item.id }}"><button>Delete</button></form></div>{% endfor %}</div>
+    </section>
+    <section id="orders" class="dashboard-panel">
+      <h2>Order management</h2>
+      <div class="grid gap-3">{% for order in orders %}<form method="post" class="admin-row"><input type="hidden" name="action" value="order_status"><input type="hidden" name="order_id" value="{{ order.id }}"><span>{{ order.tracking_code }} · {{ order.customer_name }} · {{ order.items }}</span><input name="status" value="{{ order.status }}"><input name="eta" value="{{ order.eta }}"><button>Update</button></form>{% endfor %}</div>
+    </section>
+    <section id="reviews" class="dashboard-panel">
+      <h2>Review moderation and offers</h2>
+      <div class="grid gap-5 lg:grid-cols-2">
+        <div>{% for review in reviews %}<form method="post" class="admin-row"><input type="hidden" name="action" value="moderate_review"><input type="hidden" name="review_id" value="{{ review.id }}"><span>{{ review.name }} · {{ review.rating }} stars · {{ "Approved" if review.approved else "Hidden" }}</span><button>Toggle</button></form>{% endfor %}</div>
+        <form method="post" class="admin-form stacked"><input type="hidden" name="action" value="add_offer"><input name="title" placeholder="Offer title" required><input name="code" placeholder="Code" required><input name="discount" placeholder="Discount" required><input name="description" placeholder="Description" required><button>Add offer</button></form>
+      </div>
+    </section>
+  </main>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

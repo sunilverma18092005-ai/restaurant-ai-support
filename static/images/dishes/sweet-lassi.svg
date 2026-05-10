@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+  <rect width="900" height="560" fill="#211327"/>
+  <circle cx="735" cy="105" r="160" fill="#ec4899" opacity=".22"/>
+  <ellipse cx="450" cy="430" rx="210" ry="55" fill="#111827" opacity=".7"/>
+  <path d="M360 145h180l-24 260H384z" fill="#fef3c7" stroke="#fbbf24" stroke-width="10"/>
+  <path d="M382 220h136l-14 166H396z" fill="#fde68a"/>
+  <circle cx="450" cy="180" r="34" fill="#fff7ed"/>
+  <path d="M410 270c38 20 78 20 118 0" stroke="#fff7ed" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <text x="45" y="72" fill="#fff" font-family="Inter,Arial" font-size="42" font-weight="800">Sweet Lassi</text>
+</svg>

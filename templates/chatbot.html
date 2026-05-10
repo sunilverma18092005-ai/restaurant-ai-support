@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="mx-auto grid max-w-7xl gap-8 px-4 py-12 lg:grid-cols-[.7fr_1.3fr] lg:px-8">
+  <aside class="glass-card p-6">
+    <div class="ai-logo-card mb-5" aria-label="AI Food Concierge">
+      <div class="ai-logo-orbit">
+        <i class="bi bi-stars"></i>
+        <strong>AI</strong>
+      </div>
+    </div>
+    <h1 class="font-display text-4xl font-bold">Hello, {{ welcome_name }}.</h1>
+    <p class="mt-4 text-amber-100/65">Ask about timings, reservations, best Indian dishes, vegetarian options, pricing, offers, location, allergies, or order status.</p>
+    <div class="mt-6 flex flex-wrap gap-2">
+      {% for prompt in ["What are today's offers?","Suggest a vegetarian dinner","Track order SVA-2048","Can I book a table?","Where are you located?"] %}
+        <button class="chip" data-chat-prompt="{{ prompt }}">{{ prompt }}</button>
+      {% endfor %}
+    </div>
+  </aside>
+  <section class="glass-card overflow-hidden">
+    <div class="flex items-center justify-between border-b border-white/10 p-5">
+      <div><strong>SWADVERSE AI Food Support</strong><p class="text-sm text-amber-100/65">Online food support is ready</p></div>
+      <button class="icon-btn" type="button" aria-label="Voice input"><i class="bi bi-mic"></i></button>
+    </div>
+    <div id="supportChatLog" class="support-chat-log p-5">
+      <div class="chat-bubble bot">I am your AI food concierge. Craving help, booking, or order tracking?<span>now</span></div>
+    </div>
+    <form id="supportChatForm" class="flex gap-3 border-t border-white/10 p-4">
+      <input id="supportChatInput" class="input-field" placeholder="Type your question">
+      <button class="btn-neon" type="submit"><i class="bi bi-send"></i> Send</button>
+    </form>
+  </section>
+</section>
+{% endblock %}

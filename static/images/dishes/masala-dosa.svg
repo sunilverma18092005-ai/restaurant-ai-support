@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+  <rect width="900" height="560" fill="#20120a"/>
+  <circle cx="735" cy="105" r="165" fill="#f59e0b" opacity=".2"/>
+  <ellipse cx="450" cy="370" rx="330" ry="110" fill="#111827" opacity=".72"/>
+  <ellipse cx="450" cy="335" rx="282" ry="86" fill="#f8fafc"/>
+  <path d="M210 330c100-72 345-102 500-22-80 70-360 112-500 22z" fill="#f59e0b" stroke="#fde68a" stroke-width="10"/>
+  <circle cx="330" cy="390" r="32" fill="#16a34a"/>
+  <circle cx="415" cy="405" r="28" fill="#b91c1c"/>
+  <circle cx="500" cy="410" r="30" fill="#fef3c7"/>
+  <text x="45" y="72" fill="#fff" font-family="Inter,Arial" font-size="42" font-weight="800">Masala Dosa</text>
+</svg>

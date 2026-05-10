@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+  <rect width="900" height="560" fill="#1f0f18"/>
+  <circle cx="730" cy="115" r="160" fill="#ec4899" opacity=".2"/>
+  <ellipse cx="450" cy="360" rx="315" ry="105" fill="#111827" opacity=".72"/>
+  <ellipse cx="450" cy="330" rx="260" ry="82" fill="#fff7ed"/>
+  <ellipse cx="450" cy="332" rx="200" ry="58" fill="#92400e" opacity=".28"/>
+  <g fill="#78350f" stroke="#fbbf24" stroke-width="7">
+    <circle cx="350" cy="318" r="45"/><circle cx="450" cy="340" r="45"/><circle cx="550" cy="318" r="45"/>
+  </g>
+  <path d="M335 288c60 26 175 26 230 0" stroke="#fde68a" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <text x="45" y="72" fill="#fff" font-family="Inter,Arial" font-size="42" font-weight="800">Gulab Jamun</text>
+</svg>

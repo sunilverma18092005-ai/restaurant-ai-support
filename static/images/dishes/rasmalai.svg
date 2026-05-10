@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+  <rect width="900" height="560" fill="#201a0b"/>
+  <circle cx="150" cy="115" r="150" fill="#facc15" opacity=".18"/>
+  <ellipse cx="450" cy="360" rx="315" ry="105" fill="#111827" opacity=".72"/>
+  <ellipse cx="450" cy="330" rx="260" ry="82" fill="#fff7ed"/>
+  <ellipse cx="450" cy="330" rx="205" ry="58" fill="#fde68a"/>
+  <g fill="#fff7ed" stroke="#facc15" stroke-width="6">
+    <ellipse cx="365" cy="320" rx="54" ry="32"/><ellipse cx="480" cy="343" rx="58" ry="34"/><ellipse cx="575" cy="315" rx="50" ry="31"/>
+  </g>
+  <g fill="#16a34a"><rect x="360" y="286" width="35" height="8" rx="4"/><rect x="492" y="306" width="35" height="8" rx="4"/><rect x="560" y="342" width="35" height="8" rx="4"/></g>
+  <text x="45" y="72" fill="#fff" font-family="Inter,Arial" font-size="42" font-weight="800">Rasmalai</text>
+</svg>

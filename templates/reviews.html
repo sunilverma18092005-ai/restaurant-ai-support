@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero compact"><div class="mx-auto max-w-7xl px-4 lg:px-8"><div class="eyebrow">Reviews</div><h1>What customers say about us.</h1><div class="food-photo-card mt-8 max-w-3xl"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Family%20eating%20meal.jpg" alt="Guests eating together at a dining table" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/menu-real/curry-bowl.jpg') }}';"><span>Stories from guests who came for the food</span></div></div></section>
+<section class="mx-auto grid max-w-7xl gap-8 px-4 pb-16 lg:grid-cols-[1fr_.8fr] lg:px-8">
+  <div class="grid gap-5 md:grid-cols-2">
+    {% for review in reviews %}
+      <article class="glass-card review-card"><div class="stars">{{ "★" * review.rating }}</div><p>{{ review.message }}</p><strong>{{ review.name }}</strong></article>
+    {% endfor %}
+  </div>
+  <form class="glass-card form-panel" method="post">
+    <h2>Leave a review</h2>
+    <label>Name<input class="input-field" name="name" required></label>
+    <label>Rating<select class="input-field" name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+    <label>Message<textarea class="input-field min-h-28" name="message" required></textarea></label>
+    <button class="btn-neon w-full">Submit review</button>
+  </form>
+</section>
+{% endblock %}

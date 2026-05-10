@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="mx-auto max-w-5xl px-4 py-16 lg:px-8">
+  <div class="page-copy text-center"><div class="eyebrow">Live order tracking</div><h1>Track your order status.</h1><p>Try demo order codes SVA-2048, SVA-3141, or SVA-7777.</p></div>
+  <div class="food-photo-card mx-auto mt-8 max-w-3xl">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/A%20Woman%20Receiving%20a%20Takeaway%20Order%20on%20her%20Phone.jpg" alt="Takeaway order being checked on phone" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/menu-real/curry-bowl.jpg') }}';">
+    <span>Follow your hot order from kitchen to table</span>
+  </div>
+  <form id="orderTrackForm" class="glass-card mx-auto mt-8 grid max-w-2xl gap-3 p-4 md:grid-cols-[1fr_auto]">
+    <input id="orderCode" class="input-field" value="SVA-2048" placeholder="Enter order code">
+    <button class="btn-neon"><i class="bi bi-radar"></i> Track</button>
+  </form>
+  <div class="glass-card mt-8 p-6">
+    <div class="tracker-line"><span class="done">Received</span><span class="active">Preparing</span><span>Out</span><span>Arrived</span></div>
+    <div id="orderResult" class="mt-8 rounded-lg border border-orange-200/10 bg-white/5 p-5 text-amber-100/70">Enter a code to check the live ETA.</div>
+  </div>
+</section>
+{% endblock %}

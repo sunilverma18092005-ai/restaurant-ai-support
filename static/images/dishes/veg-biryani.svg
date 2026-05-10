@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+  <rect width="900" height="560" fill="#172011"/>
+  <circle cx="140" cy="110" r="155" fill="#22c55e" opacity=".18"/>
+  <ellipse cx="450" cy="370" rx="330" ry="110" fill="#111827" opacity=".72"/>
+  <ellipse cx="450" cy="330" rx="275" ry="85" fill="#fef3c7"/>
+  <path d="M230 335c115-90 325-110 445 0 0 0-90 52-220 52s-225-52-225-52z" fill="#eab308"/>
+  <g fill="#16a34a"><circle cx="360" cy="315" r="17"/><circle cx="500" cy="300" r="16"/><circle cx="565" cy="345" r="14"/></g>
+  <g fill="#ef4444"><circle cx="415" cy="338" r="12"/><circle cx="525" cy="330" r="12"/></g>
+  <text x="45" y="72" fill="#fff" font-family="Inter,Arial" font-size="42" font-weight="800">Veg Biryani</text>
+</svg>

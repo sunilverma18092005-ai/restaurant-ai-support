@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/about-images.css') }}">
+{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="eyebrow">Restaurant story</div>
+    <h1>Indian food, warm hospitality, and smart support.</h1>
+    <p>SWADVERSE began around flavorful Indian plates and now gives customers a simple way to book tables, explore dishes, track orders, and ask food questions online.</p>
+  </div>
+</section>
+<section class="mx-auto grid max-w-7xl gap-8 px-4 py-12 lg:grid-cols-2 lg:px-8">
+  <div class="space-y-5">
+    {% for year, title, text in [("2022","First Restaurant","We opened a small Indian restaurant with fresh food and quick service."),("2024","Online Support","We added online table booking, menu help, allergy notes, and order tracking."),("2026","Restaurant Platform","We brought the customer website and admin dashboard into one simple system.")] %}
+      <div class="timeline-item glass-card" data-aos="fade-right"><span>{{ year }}</span><h3>{{ title }}</h3><p>{{ text }}</p></div>
+    {% endfor %}
+  </div>
+  <div class="gallery-grid" data-aos="fade-left">
+    {% for label, image, class_name in [
+      ("Spice Kitchen", "https://commons.wikimedia.org/wiki/Special:FilePath/Spices%20%26%20Masala.jpg", "tall"),
+      ("Family Thali", "https://commons.wikimedia.org/wiki/Special:FilePath/Indian%20Thali%202024.jpg", ""),
+      ("Tandoor Corner", "https://commons.wikimedia.org/wiki/Special:FilePath/Tandoori%20Naan.jpg", ""),
+      ("AI Food Concierge", "https://commons.wikimedia.org/wiki/Special:FilePath/A%20Typical%20Indian%20Thali.jpg", "wide")
+    ] %}
+      <div class="gallery-tile {{ class_name }}">
+        <img src="{{ image }}" alt="{{ label }}" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/menu-real/curry-bowl.jpg') }}';">
+        <span>{{ label }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+<section class="section-band">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="section-head"><span>Chefs</span><h2>The people behind our Indian menu.</h2></div>
+    <div class="grid gap-5 md:grid-cols-3">
+      {% for chef, role in [
+        ("Arjun Sharma","Executive Chef"),
+        ("Meera Iyer","South Indian Specialist"),
+        ("Kabir Khan","Dessert Chef")
+      ] %}
+        <article class="chef-card glass-card">
+          <h3>{{ chef }}</h3>
+          <p>{{ role }}</p>
+          <span>Fresh ingredients, balanced spices, and friendly service.</span>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

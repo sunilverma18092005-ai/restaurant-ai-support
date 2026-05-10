@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="mx-auto grid max-w-7xl gap-10 px-4 py-16 lg:grid-cols-[.9fr_1.1fr] lg:px-8">
+  <div class="page-copy">
+    <div class="eyebrow">Table booking</div><h1>Book your table in seconds.</h1>
+    <p>Choose your date, time, guest count, and notes. Our team will confirm your reservation quickly.</p>
+    <div class="food-photo-card mt-8">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Falaknuma%20Palace%2009%20-%20Dining%20table.jpg" alt="Unique dining table setup" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/menu-real/curry-bowl.jpg') }}';">
+      <span>Reserve a table for fresh Indian plates</span>
+    </div>
+    <div class="glass-card mt-8 p-5"><div class="progress-steps"><span class="active">Details</span><span>Confirm</span><span>Dine</span></div></div>
+  </div>
+  <form class="glass-card form-panel" method="post" id="bookingForm">
+    <div class="grid gap-4 md:grid-cols-2">
+      <label>Name<input class="input-field" name="name" required></label>
+      <label>Email<input class="input-field" type="email" name="email" required></label>
+      <label>Phone<input class="input-field" name="phone" required></label>
+      <label>Guests<input class="input-field" type="number" name="guests" min="1" max="18" value="2" required></label>
+      <label>Date<input class="input-field" type="date" name="date" required></label>
+      <label>Time<input class="input-field" type="time" name="time" required></label>
+    </div>
+    <label class="mt-4 block">Notes<textarea class="input-field min-h-28" name="note" placeholder="Allergies, birthday, preferred booth"></textarea></label>
+    <button class="btn-neon mt-6 w-full" type="submit"><i class="bi bi-calendar2-check"></i> Confirm reservation request</button>
+  </form>
+</section>
+{% endblock %}

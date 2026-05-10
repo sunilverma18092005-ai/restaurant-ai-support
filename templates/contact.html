@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/contact-map.css') }}">
+{% endblock %}
+{% block content %}
+<section class="mx-auto grid max-w-7xl gap-8 px-4 py-16 lg:grid-cols-[.85fr_1.15fr] lg:px-8">
+  <div class="page-copy"><div class="eyebrow">Contact</div><h1>Contact our team or visit the restaurant.</h1><p>56 Dukan, New Palasia, Indore, Madhya Pradesh, India. Open 11 AM to midnight. hello@swadverse.ai</p>
+    <div class="map-card glass-card mt-8">
+      <iframe
+        title="SWADVERSE AI Indore location map"
+        src="https://www.google.com/maps?q=56%20Dukan%20New%20Palasia%20Indore%20Madhya%20Pradesh%20India&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="food-photo-card mt-5">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chappan%20Dukan%20street%20Food.jpg" alt="Chappan Dukan street food in Indore" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/menu-real/curry-bowl.jpg') }}';">
+      <span>Taste Indore's street-food spirit at SWADVERSE</span>
+    </div>
+    <div class="mt-5 flex gap-3 text-2xl"><i class="bi bi-instagram"></i><i class="bi bi-twitter-x"></i><i class="bi bi-linkedin"></i></div>
+  </div>
+  <form class="glass-card form-panel" method="post">
+    <label>Name<input class="input-field" name="name" required></label>
+    <label>Email<input class="input-field" type="email" name="email" required></label>
+    <label>Subject<input class="input-field" name="subject" required></label>
+    <label>Message<textarea class="input-field min-h-32" name="message" required></textarea></label>
+    <button class="btn-neon w-full">Send support message</button>
+  </form>
+</section>
+{% endblock %}

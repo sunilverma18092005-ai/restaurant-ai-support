@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 lg:grid-cols-[1.05fr_.95fr] lg:px-8">
+  <div data-aos="fade-up">
+    <div class="eyebrow">Fresh Indian food experience</div>
+    <h1 class="mt-5 font-display text-5xl font-black leading-tight md:text-7xl">Discover dishes, book tables, and enjoy every bite.</h1>
+    <p class="mt-6 max-w-2xl text-lg leading-8 text-amber-100/75">SWADVERSE AI wraps the whole restaurant journey in a warm food theme: chef specials, smart menu help, table booking, order tracking, reviews, and quick answers from the AI food concierge.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn-neon" href="{{ url_for('chatbot.support') }}"><i class="bi bi-stars"></i> Talk to AI</a>
+      <a class="btn-ghost" href="{{ url_for('booking.booking') }}"><i class="bi bi-calendar2-check"></i> Book a table</a>
+    </div>
+    <div class="mt-10 grid grid-cols-3 gap-3">
+      <div class="stat-card"><strong data-counter="98">0</strong><span>guest love</span></div>
+      <div class="stat-card"><strong data-counter="24">0</strong><span>sec menu help</span></div>
+      <div class="stat-card"><strong data-counter="420">0</strong><span>weekly plates</span></div>
+    </div>
+  </div>
+  <div class="hero-panel glass-card" data-aos="zoom-in">
+    <div class="ai-core"><span></span></div>
+    <div class="floating-card top-8 left-4"><i class="bi bi-calendar-heart"></i> Dinner table ready</div>
+    <div class="floating-card right-4 top-32"><i class="bi bi-flower1"></i> Spice and allergy notes</div>
+    <div class="floating-card bottom-8 left-8"><i class="bi bi-bag-heart"></i> Hot order ETA: 9 min</div>
+    <div class="absolute inset-x-8 bottom-28 rounded-lg border border-white/10 bg-black/30 p-4 backdrop-blur-xl">
+      <div class="ai-preview-media">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/A%20Typical%20Indian%20Thali.jpg" alt="AI Food Concierge" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/menu-real/curry-bowl.jpg') }}';">
+      </div>
+      <div class="mb-3 flex items-center justify-between"><span class="text-sm text-amber-100/75">AI Food Concierge Preview</span><span class="pulse-dot"></span></div>
+      <p class="text-xl font-semibold">Based on your taste, try Butter Chicken with Garlic Naan and Masala Chaas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-band">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="section-head"><span>Featured dishes</span><h2>Popular Indian dishes recommended for you.</h2></div>
+    <div class="scroll-row">
+      {% for dish in specials %}
+        <article class="dish-card min-w-[280px]" data-aos="fade-up">
+          <div class="dish-art">
+            {% if dish.image %}
+              {% if dish.image.startswith('http') %}
+                <img src="{{ dish.image }}" alt="{{ dish.name }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/photos/restaurant-table.jpg') }}';">
+              {% elif "/" in dish.image %}
+                <img src="{{ url_for('static', filename='images/' ~ dish.image) }}" alt="{{ dish.name }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/photos/restaurant-table.jpg') }}';">
+              {% else %}
+                <img src="{{ url_for('static', filename='images/dishes/' ~ dish.image) }}" alt="{{ dish.name }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/photos/restaurant-table.jpg') }}';">
+              {% endif %}
+            {% else %}
+              <span>{{ dish.name[:1] }}</span>
+            {% endif %}
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="tag">{{ dish.badge }}</span>
+            <button class="favorite-btn"><i class="bi bi-heart"></i></button>
+          </div>
+          <h3>{{ dish.name }}</h3>
+          <p>{{ dish.description }}</p>
+          <div class="mt-4 flex items-center justify-between">
+            <strong>Rs. {{ "%.0f"|format(dish.price) }}</strong>
+            <button class="mini-btn">Add</button>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto grid max-w-7xl gap-6 px-4 py-16 md:grid-cols-3 lg:px-8">
+  {% for offer in offers %}
+    <article class="glass-card offer-card" data-aos="fade-up">
+      <span class="tag">{{ offer.discount }}</span>
+      <h3>{{ offer.title }}</h3>
+      <p>{{ offer.description }}</p>
+      <code>{{ offer.code }}</code>
+    </article>
+  {% endfor %}
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-16 lg:px-8">
+    <div class="section-head"><span>Customer reviews</span><h2>Food, service, and warmth guests remember.</h2></div>
+  <div class="grid gap-5 md:grid-cols-3">
+    {% for review in reviews %}
+      <article class="glass-card review-card">
+        <div class="stars">{{ "*" * review.rating }}</div>
+        <p>{{ review.message }}</p>
+        <strong>{{ review.name }}</strong>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

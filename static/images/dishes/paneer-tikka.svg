@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+  <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#30125f"/><stop offset="1" stop-color="#0b7285"/></linearGradient></defs>
+  <rect width="900" height="560" fill="url(#bg)"/>
+  <circle cx="725" cy="90" r="150" fill="#ec4899" opacity=".22"/>
+  <ellipse cx="450" cy="360" rx="310" ry="105" fill="#111827" opacity=".7"/>
+  <ellipse cx="450" cy="335" rx="270" ry="82" fill="#f8fafc"/>
+  <g transform="translate(260 190)">
+    <rect x="0" y="68" width="360" height="18" rx="9" fill="#7c2d12" transform="rotate(-12 180 77)"/>
+    <rect x="35" y="10" width="88" height="78" rx="16" fill="#f97316" stroke="#fed7aa" stroke-width="8"/>
+    <rect x="145" y="35" width="88" height="78" rx="16" fill="#fb923c" stroke="#fed7aa" stroke-width="8"/>
+    <rect x="255" y="8" width="88" height="78" rx="16" fill="#ea580c" stroke="#fed7aa" stroke-width="8"/>
+    <circle cx="125" cy="122" r="23" fill="#22c55e"/>
+    <circle cx="240" cy="126" r="20" fill="#16a34a"/>
+  </g>
+  <text x="45" y="72" fill="#fff" font-family="Inter,Arial" font-size="42" font-weight="800">Paneer Tikka</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+  <rect width="900" height="560" fill="#1f1308"/>
+  <circle cx="750" cy="105" r="165" fill="#f59e0b" opacity=".22"/>
+  <ellipse cx="450" cy="370" rx="330" ry="110" fill="#111827" opacity=".72"/>
+  <ellipse cx="450" cy="330" rx="275" ry="85" fill="#fef3c7"/>
+  <path d="M230 335c115-96 325-116 445 0 0 0-90 52-220 52s-225-52-225-52z" fill="#f59e0b"/>
+  <g fill="#fff7ed"><rect x="325" y="286" width="9" height="60" rx="5" transform="rotate(65 329 316)"/><rect x="438" y="274" width="9" height="68" rx="5" transform="rotate(80 442 308)"/><rect x="544" y="300" width="9" height="64" rx="5" transform="rotate(70 548 332)"/></g>
+  <g fill="#7f1d1d"><circle cx="380" cy="318" r="18"/><circle cx="515" cy="336" r="20"/></g>
+  <text x="45" y="72" fill="#fff" font-family="Inter,Arial" font-size="38" font-weight="800">Hyderabadi Biryani</text>
+</svg>

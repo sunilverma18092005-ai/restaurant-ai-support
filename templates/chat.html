@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% set title = "AI Chat Support · Restaurant AI Customer Support Agent" %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <div class="eyebrow mb-3">AI chat support</div>
+        <h1 class="page-title">Ask before you arrive.</h1>
+        <p class="hero-copy">The demo agent can answer restaurant FAQs, point guests to bookings, explain menu support, and help track orders.</p>
+        <div class="glass-card p-4 mt-4">
+          <form id="orderTrackForm" class="d-flex gap-2">
+            <input id="orderCode" class="form-control" placeholder="Try RAI-2048">
+            <button class="btn btn-premium" type="submit">Track</button>
+          </form>
+          <div id="orderResult" class="mt-3 text-muted-soft">Enter an order code to check status.</div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="glass-card overflow-hidden">
+          <div class="p-4 border-bottom border-secondary-subtle">
+            <h2 class="h4 mb-1">AI Concierge</h2>
+            <div class="text-muted-soft">Bookings, dishes, allergies, offers, timings, location, and orders.</div>
+          </div>
+          <div id="supportChatLog" class="support-chat-log p-4">
+            <div class="message">Welcome. Ask me about menu items, reservations, offers, or order tracking.</div>
+          </div>
+          <div class="px-4 d-flex flex-wrap gap-2">
+            <button class="suggestion-chip" type="button" data-chat-prompt="What are today's offers?">Today's offers</button>
+            <button class="suggestion-chip" type="button" data-chat-prompt="Can I book a table?">Book a table</button>
+            <button class="suggestion-chip" type="button" data-chat-prompt="Where are you located?">Location</button>
+            <button class="suggestion-chip" type="button" data-chat-prompt="Do you support allergies?">Allergies</button>
+          </div>
+          <form id="supportChatForm" class="d-flex gap-2 p-4">
+            <input id="supportChatInput" class="form-control form-control-lg" placeholder="What are today's offers?">
+            <button class="btn btn-premium btn-lg" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
